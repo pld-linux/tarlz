@@ -1,12 +1,12 @@
 Summary:	Parallel combined implementation of tar archiver and lzip compressor
 Summary(pl.UTF-8):	Równoległa, połączona implementacja archiwizera tar oraz kompresora lzip
 Name:		tarlz
-Version:	0.29
+Version:	0.33
 Release:	1
 License:	GPL v2+
 Group:		Applications/Archiving
-Source0:	http://download.savannah.gnu.org/releases/lzip/tarlz/%{name}-%{version}.tar.lz
-# Source0-md5:	96359c1ab3eed2da9a50c05923d2829d
+Source0:	https://download.savannah.gnu.org/releases/lzip/tarlz/%{name}-%{version}.tar.lz
+# Source0-md5:	09af52914d93ad1d6c7ccf6f29fb2a13
 Patch0:		%{name}-info.patch
 URL:		http://savannah.nongnu.org/projects/lzip/
 BuildRequires:	libstdc++-devel >= 6:4.7
@@ -61,6 +61,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%{__rm} $RPM_BUILD_ROOT%{_infodir}/dir
 
 %clean
 rm -rf $RPM_BUILD_ROOT
